@@ -35,7 +35,7 @@ These are operating assumptions, not a standard: tune them for your own fleet.
 ## Roadmap this week
 
 - [x] Mon: scaffold, floor plan, fleet and data model
-- [ ] Tue: fleet simulator and storage
+- [x] Tue: fleet simulator and storage
 - [ ] Wed: REST API, utilisation and alerts
 - [ ] Thu: dashboard
 - [ ] Fri: live floor plan and alerts panel
