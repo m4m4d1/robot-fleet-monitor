@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse Robot Fleet Monitor · Cikarang</title>
+<meta name="description" content="Autonomous mobile robots in a warehouse: position, state, battery, task queue, utilisation and alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="logo" aria-hidden="true">⬢</div>
+    <div class="title">
+      <h1><span class="t-en">Warehouse Robot Fleet Monitor</span><span class="t-id">Pemantau Armada Robot Gudang</span></h1>
+      <p><span class="t-en">20 AMRs · PT Nusa Fulfilmen Cikarang (fictional) · Jababeka, Cikarang</span><span class="t-id">20 AMR · PT Nusa Fulfilmen Cikarang (fiktif) · Jababeka, Cikarang</span></p>
+    </div>
+    <div class="top-right">
+      <span class="pill demo-pill"><span class="t-en">Demo · simulated data</span><span class="t-id">Demo · data simulasi</span></span>
+      <span class="pill" id="updated">…</span>
+      <button class="lang" type="button" aria-label="Switch language"><span data-l="en">EN</span><span data-l="id">ID</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2><span class="t-en">Robots</span><span class="t-id">Robot</span><span class="muted"><span class="t-en">click a row for details</span><span class="t-id">klik baris untuk detail</span></span></h2>
+      <div class="table-wrap tall">
+        <table>
+          <thead><tr>
+            <th>Robot</th>
+            <th><span class="t-en">State</span><span class="t-id">Status</span></th>
+            <th><span class="t-en">Battery</span><span class="t-id">Baterai</span></th>
+            <th><span class="t-en">Task</span><span class="t-id">Tugas</span></th>
+            <th class="num"><span class="t-en">Done 24 h</span><span class="t-id">Selesai 24 jam</span></th>
+            <th class="num"><span class="t-en">Util.</span><span class="t-id">Utilisasi</span></th>
+          </tr></thead>
+          <tbody id="robot-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="detail">
+      <div class="detail-head">
+        <div>
+          <h3 id="d-name" class="mono-title">…</h3>
+          <div class="muted" id="d-where"></div>
+          <div id="d-status"></div>
+        </div>
+        <div class="big-index"><b id="d-battery">–</b><div class="muted"><span class="t-en">battery</span><span class="t-id">baterai</span></div></div>
+      </div>
+      <div id="d-flags"></div>
+      <div class="params" id="d-params"></div>
+      <div class="chart-box short"><canvas id="d-chart" aria-label="Battery over the last 24 hours, coloured by state"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2><span class="t-en">Task queue</span><span class="t-id">Antrean tugas</span><span class="muted" id="queue-count"></span></h2>
+      <div class="table-wrap tall">
+        <table>
+          <thead><tr>
+            <th><span class="t-en">Task</span><span class="t-id">Tugas</span></th>
+            <th><span class="t-en">Kind</span><span class="t-id">Jenis</span></th>
+            <th><span class="t-en">From → to</span><span class="t-id">Dari → ke</span></th>
+            <th class="num"><span class="t-en">Waited</span><span class="t-id">Menunggu</span></th>
+            <th>Robot</th>
+          </tr></thead>
+          <tbody id="task-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">Throughput and queue, last 24 hours</span><span class="t-id">Throughput dan antrean, 24 jam terakhir</span><span class="muted"><span class="t-en">per 15 minutes</span><span class="t-id">per 15 menit</span></span></h2>
+      <div class="chart-box"><canvas id="q-chart" aria-label="Tasks completed and queue length per 15 minutes"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="t-en">Fictional warehouse and robots, simulated data. Alert thresholds are operating assumptions. Open source (MIT).</span>
+  <span class="t-id">Gudang dan robot fiktif, data simulasi. Ambang peringatan adalah asumsi operasional. Sumber terbuka (MIT).</span>
+  <a href="https://github.com/m4m4d1/robot-fleet-monitor">GitHub</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

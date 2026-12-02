@@ -37,7 +37,7 @@ These are operating assumptions, not a standard: tune them for your own fleet.
 - [x] Mon: scaffold, floor plan, fleet and data model
 - [x] Tue: fleet simulator and storage
 - [x] Wed: REST API, utilisation and alerts
-- [ ] Thu: dashboard
+- [x] Thu: dashboard
 - [ ] Fri: live floor plan and alerts panel
 - [ ] Sat: Docker, tests and documentation
 - [ ] Sun: live demo and v1.0 release

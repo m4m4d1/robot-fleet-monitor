@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bilingual (EN/ID) dashboard: summary, robot table, robot detail with battery chart coloured by state, task queue and
+  throughput chart.
 - REST API: robots, history, task queue, throughput, summary, alerts and a telemetry ingest endpoint (`/docs` for details).
 - Utilisation, stuck detection and alert episodes for low battery, errors, stuck robots and queue backlog.
 - Fleet simulator with a warehouse day, task assignment, battery drain and charging, traffic jams and errors, and SQLite storage
