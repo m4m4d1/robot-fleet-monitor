@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Live floor plan with robot positions coloured by state and a 24-hour alerts panel linked to the robot detail.
 - Bilingual (EN/ID) dashboard: summary, robot table, robot detail with battery chart coloured by state, task queue and
   throughput chart.
 - REST API: robots, history, task queue, throughput, summary, alerts and a telemetry ingest endpoint (`/docs` for details).

@@ -84,6 +84,19 @@
       <div class="chart-box"><canvas id="q-chart" aria-label="Tasks completed and queue length per 15 minutes"></canvas></div>
     </div>
   </section>
+
+  <section class="grid floor-row">
+    <div class="panel">
+      <h2><span class="t-en">Floor plan</span><span class="t-id">Denah gudang</span><span class="muted"><span class="t-en">live positions · click a robot</span><span class="t-id">posisi terkini · klik robot</span></span></h2>
+      <p class="muted small site"><span class="t-en">48 m × 30 m · racks in grey, pick stations (PS) on the west wall, charging docks (CD) on the north wall</span><span class="t-id">48 m × 30 m · rak abu-abu, stasiun pick (PS) di dinding barat, dok pengisian (CD) di dinding utara</span></p>
+      <svg id="floor" class="floor" viewBox="-1 -2.4 50 33.4" role="img" aria-label="Warehouse floor plan with robot positions"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2><span class="t-en">Alerts, last 24 hours</span><span class="t-id">Peringatan, 24 jam terakhir</span><span class="muted" id="alert-count"></span></h2>
+      <ul class="alerts" id="alerts"></ul>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -94,5 +107,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
+<script src="map.js"></script>
 </body>
 </html>
