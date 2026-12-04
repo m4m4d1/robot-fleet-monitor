@@ -10,27 +10,106 @@ error, robots stuck in traffic and a growing task backlog.
 > Week 6 of Nusantara Intel: one new open-source
 > information system for Indonesia every week, built in public one step per day.
 
-## The warehouse
+## Features
 
-A fictional fulfilment centre, *PT Nusa Fulfilmen Cikarang*, in the Jababeka industrial estate.
-The floor is 48 m x 30 m: 20 rack blocks between 11 vertical aisles, three cross-aisles, four pick
-stations on the west wall and six charging docks on the north wall.
+- **Live floor plan** of a 48 m x 30 m warehouse: racks, aisles, pick stations, charging docks and
+  every robot coloured by state, with the destination of the selected robot's task.
+- **Robot status**: state, position, battery, current task, tasks done and utilisation (share of
+  time moving or picking) over the last 24 hours.
+- **Task queue**: tasks waiting for a robot and in progress, with how long each has waited, and
+  throughput and queue length per 15 minutes.
+- **Alerts** as episodes with a start and an end: low battery, robot error (with its error code),
+  robot stuck, and queue backlog.
+- **Bilingual dashboard** (English / Bahasa Indonesia), refreshed every 15 seconds.
+- **REST API** with interactive docs at `/docs`, including an endpoint for robot telemetry.
+- **Simulator** with a realistic warehouse day (morning and evening peaks), nearest-robot task
+  assignment, battery drain and charging, traffic jams and errors, so the system runs out of the
+  box.
 
-| Robots | Model | Speed | Payload |
-|--------|-------|-------|---------|
-| 15 | Kancil-L light tote AMR (fictional) | 1.2 m/s | 100 kg |
-| 5 | Badak-H heavy shelf AMR (fictional) | 0.9 m/s | 600 kg |
+## Run it
 
-## Alerts
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-| Alert | Default threshold |
-|-------|-------------------|
-| Low battery | below 20 % (high below 10 %) |
-| Error state | any error code (obstacle, localisation lost, e-stop, bumper, drive motor) |
-| Stuck | moving but not advancing for 3 minutes |
-| Queue backlog | more than 30 tasks waiting, or the oldest waiting more than 10 minutes |
+Open http://localhost:8000 for the dashboard and http://localhost:8000/docs for the API.
+On first start the database is filled with 24 hours of simulated fleet history; after that the
+simulator moves the fleet forward every 15 seconds.
 
-These are operating assumptions, not a standard: tune them for your own fleet.
+With Docker:
+
+```bash
+docker build -t robot-fleet-monitor .
+docker run -p 8000:8000 -v rf-data:/data robot-fleet-monitor
+```
+
+## Configuration
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `RF_DB` | `data/fleet.db` | SQLite database file |
+| `RF_SIMULATE` | `1` | `0` turns the simulator off (use with a real fleet manager) |
+| `RF_SIM_INTERVAL` | `15` | Seconds between simulator updates |
+| `RF_KEEP_HOURS` | `168` | Telemetry older than this is deleted |
+| `RF_API_KEY` | not set | If set, `POST /api/telemetry` needs the header `X-API-Key` |
+| `RF_LOW_BATTERY` | `20` | Low-battery alert, % |
+| `RF_STUCK_MINUTES` | `3` | Minutes "moving" without advancing before a robot counts as stuck |
+| `RF_QUEUE_LIMIT` | `30` | Tasks waiting before a backlog alert |
+| `RF_QUEUE_WAIT` | `10` | Minutes the oldest task may wait before a backlog alert |
+
+The floor plan, robots and models live in `app/config.py`.
+
+## API
+
+| Method | Path | Returns |
+|--------|------|---------|
+| GET | `/api/robots?hours=24` | Every robot with latest telemetry, flags, utilisation and tasks done |
+| GET | `/api/robots/{id}` | One robot with its current task |
+| GET | `/api/robots/{id}/history?hours=24&every=5` | Telemetry history, one point every `every` minutes |
+| GET | `/api/tasks?status=open` | Task queue (`open`, `queued`, `active` or `done`) |
+| GET | `/api/queue/history?hours=24&bucket=15` | Tasks done, queue length and longest wait per bucket |
+| GET | `/api/summary` | Robots per state, utilisation, throughput, queue and alert counts |
+| GET | `/api/alerts?hours=24` | Low battery, error, stuck and backlog episodes |
+| GET | `/api/meta` | Floor plan, robots, states, error codes and thresholds |
+| POST | `/api/telemetry` | Store a robot status report; returns the robot's flags |
+
+Send a status report from a robot or the fleet manager:
+
+```bash
+curl -X POST http://localhost:8000/api/telemetry \
+  -H "Content-Type: application/json" \
+  -d '{"robot_id": "AMR-07", "state": "error", "error_code": "E-LOC", "x": 22.0, "y": 15.0, "battery": 41.5}'
+```
+
+## How the fleet is assessed
+
+| Measure | Rule |
+|---------|------|
+| Utilisation | share of snapshots in which the robot is moving or picking |
+| Low battery | below 20 % while not charging; high severity below 10 % |
+| Error | robot reports state `error` with a code: E-OBST obstacle, E-LOC localisation lost, E-ESTOP emergency stop, E-BUMP bumper, E-DRV drive motor |
+| Stuck | reports `moving` but stays within 0.3 m for 3 minutes or more |
+| Backlog | more than 30 tasks waiting, or the oldest waiting more than 10 minutes |
+
+Robots go to a free dock below 25 % and charge to 95 %. During a backlog the simulated fleet
+manager lets robots keep working down to 15 %, which is a common trade-off and the usual cause of
+low-battery alerts. These thresholds are operating assumptions based on common lithium AMR
+practice, not a standard: tune them for your own robots.
+
+## Tests
+
+```bash
+pytest -q
+```
+
+## Notes
+
+The warehouse, company and robot models are fictional and every number is simulated; Jababeka,
+Cikarang is a real industrial estate. Check your robot vendor's battery and safety guidance before
+using these thresholds for real operations.
 
 ## Roadmap this week
 
@@ -39,7 +118,7 @@ These are operating assumptions, not a standard: tune them for your own fleet.
 - [x] Wed: REST API, utilisation and alerts
 - [x] Thu: dashboard
 - [x] Fri: live floor plan and alerts panel
-- [ ] Sat: Docker, tests and documentation
+- [x] Sat: Docker, tests and documentation
 - [ ] Sun: live demo and v1.0 release
 
 ## License

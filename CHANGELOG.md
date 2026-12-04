@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dockerfile, tests for the telemetry ingest endpoint and API key, and full documentation.
 - Live floor plan with robot positions coloured by state and a 24-hour alerts panel linked to the robot detail.
 - Bilingual (EN/ID) dashboard: summary, robot table, robot detail with battery chart coloured by state, task queue and
   throughput chart.
