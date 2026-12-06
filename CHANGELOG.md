@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
+First release.
+
+- Live demo on GitHub Pages, built from a static snapshot of the API (`python -m app.export_demo`).
 - Dockerfile, tests for the telemetry ingest endpoint and API key, and full documentation.
 - Live floor plan with robot positions coloured by state and a 24-hour alerts panel linked to the robot detail.
 - Bilingual (EN/ID) dashboard: summary, robot table, robot detail with battery chart coloured by state, task queue and

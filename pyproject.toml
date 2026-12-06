@@ -1,6 +1,6 @@
 [project]
 name = "robot-fleet-monitor"
-version = "0.1.0"
+version = "1.0.0"
 description = "Warehouse Robot Fleet Monitor for autonomous mobile robots"
 requires-python = ">=3.10"
 license = { text = "MIT" }

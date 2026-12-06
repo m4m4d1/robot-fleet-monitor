@@ -10,6 +10,8 @@ error, robots stuck in traffic and a growing task backlog.
 > Week 6 of Nusantara Intel: one new open-source
 > information system for Indonesia every week, built in public one step per day.
 
+**Live demo:** https://m4m4d1.github.io/robot-fleet-monitor/ (simulated data)
+
 ## Features
 
 - **Live floor plan** of a 48 m x 30 m warehouse: racks, aisles, pick stations, charging docks and
@@ -111,7 +113,7 @@ The warehouse, company and robot models are fictional and every number is simula
 Cikarang is a real industrial estate. Check your robot vendor's battery and safety guidance before
 using these thresholds for real operations.
 
-## Roadmap this week
+## Built this week
 
 - [x] Mon: scaffold, floor plan, fleet and data model
 - [x] Tue: fleet simulator and storage
@@ -119,7 +121,7 @@ using these thresholds for real operations.
 - [x] Thu: dashboard
 - [x] Fri: live floor plan and alerts panel
 - [x] Sat: Docker, tests and documentation
-- [ ] Sun: live demo and v1.0 release
+- [x] Sun: live demo and v1.0 release
 
 ## License
 
